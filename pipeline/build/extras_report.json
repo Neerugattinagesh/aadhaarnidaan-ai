@@ -1,0 +1,35 @@
+{
+ "enrolment": {
+  "rows_in": 8271127,
+  "exact_duplicate_rows_removed": 394952,
+  "linked_by_names": 8271127,
+  "linked_by_pin_fallback": 0,
+  "unlinked": 0,
+  "districts_with_enrolment": 781,
+  "months": [
+   "2025-01",
+   "2026-10"
+  ],
+  "state_labels": 37,
+  "typo_state_labels_fixed": [
+   "Andra -> Andhra Pradesh"
+  ]
+ },
+ "pin_monthly_rows": 476592,
+ "pins_with_coordinates": 26380,
+ "centres_linked": 40318,
+ "centres_total": 40318,
+ "secc": {
+  "districts": 771,
+  "by_reliability": {
+   "DIRECT": 525,
+   "PARENT_AREA": 221,
+   "MIXED_NOT_USED": 25
+  },
+  "rural_districts_in_file": 615,
+  "urban_districts_in_file": 601,
+  "reference_period": "SECC 2011-12, mapped by 2011 census district codes",
+  "licence": "CC BY-NC-SA 4.0 (Development Data Lab SHRUG v2.2)"
+ },
+ "built_utc": "2026-11-04T10:44:36Z"
+}

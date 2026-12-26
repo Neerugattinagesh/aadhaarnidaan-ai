@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    @apply bg-brand-mist font-sans text-brand-navy antialiased;
+    background-image: radial-gradient(900px 500px at 85% -10%, rgba(18, 181, 255, 0.14), transparent 60%), radial-gradient(700px 500px at -10% 30%, rgba(20, 184, 166, 0.08), transparent 60%);
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-cyan ring-offset-2;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-white bg-white p-5;
+    box-shadow: 0 1px 2px rgba(10, 42, 94, 0.05), 0 10px 28px -14px rgba(11, 79, 156, 0.28);
+  }
+  .panel-tight {
+    @apply rounded-2xl border border-white bg-white p-4;
+    box-shadow: 0 1px 2px rgba(10, 42, 94, 0.05), 0 8px 22px -14px rgba(11, 79, 156, 0.28);
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold;
+  }
+  .tab {
+    @apply rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-sky-50;
+  }
+  .tab-on {
+    @apply bg-brand text-white shadow hover:bg-brand;
+  }
+  .section-title {
+    @apply text-[11px] font-bold uppercase tracking-wider text-slate-500;
+  }
+  .field {
+    @apply flex h-12 w-full items-center gap-3 rounded-xl border border-sky-200 bg-white/90 px-3 text-sm transition focus-within:border-brand-cyan focus-within:ring-2 focus-within:ring-brand-cyan/30;
+  }
+  .select {
+    @apply h-10 rounded-lg border border-sky-200 bg-white px-3 text-sm font-medium text-brand-navy;
+  }
+}
+
+/* Leaflet tooltip polish */
+.leaflet-container {
+  font-family: Poppins, system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float {
+    animation: none;
+  }
+}

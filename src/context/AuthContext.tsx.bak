@@ -1,0 +1,42 @@
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import type { AuthUser } from '@/types';
+import { authenticate, authenticateSSO, clearUser, loadUser, saveUser } from '@/services/auth';
+
+interface AuthContextValue {
+  user: AuthUser | null;
+  login: (id: string, password: string, remember: boolean) => Promise<void>;
+  loginSSO: () => Promise<void>;
+  logout: () => void;
+}
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<AuthUser | null>(() => loadUser());
+
+  const login = useCallback(async (id: string, password: string, remember: boolean) => {
+    const u = await authenticate(id, password);
+    saveUser(u, remember);
+    setUser(u);
+  }, []);
+
+  const loginSSO = useCallback(async () => {
+    const u = await authenticateSSO();
+    saveUser(u, false);
+    setUser(u);
+  }, []);
+
+  const logout = useCallback(() => {
+    clearUser();
+    setUser(null);
+  }, []);
+
+  const value = useMemo(() => ({ user, login, loginSSO, logout }), [user, login, loginSSO, logout]);
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+
+export function useAuth() {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error('useAuth must be used inside <AuthProvider>');
+  return ctx;
+}

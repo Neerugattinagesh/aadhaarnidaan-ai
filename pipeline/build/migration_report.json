@@ -1,0 +1,13 @@
+{
+ "census_districts_parsed": 640,
+ "with_d02": 640,
+ "current_districts": 771,
+ "by_reliability": {
+  "DIRECT": 525,
+  "PARENT_AREA": 221,
+  "MIXED_NOT_USED": 25
+ },
+ "districts_with_numbers": 746,
+ "reference_period": "Census 2011 (D-01, D-02); not current migration",
+ "source": "Census of India 2011, D-series, censusindia.gov.in"
+}

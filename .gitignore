@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+*.local
+.DS_Store
+
+# Raw downloaded datasets
+data/raw
+ml/out/
+# login accounts (password hashes)
+server/users.json
+server/.session-secret

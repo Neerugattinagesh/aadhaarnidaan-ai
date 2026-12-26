@@ -1,0 +1,100 @@
+{
+ "nfhs_districts_in_source": 707,
+ "matched": 694,
+ "exact": 603,
+ "alias": 91,
+ "unmatched_nfhs": [
+  "Andhra Pradesh / Anantapur",
+  "Andhra Pradesh / Y.S.R.",
+  "Arunachal Pradesh / Lower Dibang Valley  (duplicate of Arunachal Pradesh / Lower Dibang Valley)",
+  "Karnataka / Bangalore",
+  "Karnataka / Ramanagara",
+  "Puducherry / Mahe ",
+  "Puducherry / Yanam ",
+  "Sikkim / East District",
+  "Sikkim / North District",
+  "Sikkim / South District",
+  "Sikkim / West District",
+  "Telangana / Warangal Rural",
+  "Telangana / Warangal Urban"
+ ],
+ "our_districts_without_nfhs": 87,
+ "states_with_district_changes": {
+  "Andhra Pradesh": {
+   "ours": 28,
+   "matched": 11
+  },
+  "Arunachal Pradesh": {
+   "ours": 27,
+   "matched": 20
+  },
+  "Assam": {
+   "ours": 35,
+   "matched": 33
+  },
+  "Chhattisgarh": {
+   "ours": 33,
+   "matched": 27
+  },
+  "Gujarat": {
+   "ours": 34,
+   "matched": 33
+  },
+  "Haryana": {
+   "ours": 23,
+   "matched": 22
+  },
+  "Jharkhand": {
+   "ours": 24,
+   "matched": 23
+  },
+  "Karnataka": {
+   "ours": 31,
+   "matched": 28
+  },
+  "Madhya Pradesh": {
+   "ours": 55,
+   "matched": 51
+  },
+  "Manipur": {
+   "ours": 16,
+   "matched": 9
+  },
+  "Meghalaya": {
+   "ours": 12,
+   "matched": 11
+  },
+  "Mizoram": {
+   "ours": 11,
+   "matched": 8
+  },
+  "Nagaland": {
+   "ours": 17,
+   "matched": 11
+  },
+  "Punjab": {
+   "ours": 23,
+   "matched": 22
+  },
+  "Rajasthan": {
+   "ours": 41,
+   "matched": 33
+  },
+  "Sikkim": {
+   "ours": 6,
+   "matched": 0
+  },
+  "Tamil Nadu": {
+   "ours": 38,
+   "matched": 32
+  },
+  "Telangana": {
+   "ours": 33,
+   "matched": 29
+  },
+  "West Bengal": {
+   "ours": 23,
+   "matched": 20
+  }
+ }
+}

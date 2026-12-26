@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+*.local
+.DS_Store
+
+# Raw downloaded datasets
+data/raw
+ml/out/

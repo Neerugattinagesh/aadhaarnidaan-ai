@@ -1,0 +1,21 @@
+{
+ "census_districts_scored": 614,
+ "subdistricts_scored": 5768,
+ "current_districts": 771,
+ "status": {
+  "ASSESSED": 610,
+  "MOSTLY_URBAN_NOT_ASSESSED": 121,
+  "MIXED_NOT_USED": 25,
+  "NO_DATA": 15
+ },
+ "bands": {
+  "MIDDLE": 233,
+  "BACKWARD": 179,
+  "BETTER_OFF": 166,
+  "MOST_BACKWARD_FIFTH": 32
+ },
+ "aspirational_total": 112,
+ "aspirational_assessed": 105,
+ "aspirational_in_top_two_bands": 59,
+ "source": "SECC 2011-12 via Development Data Lab SHRUG v2.2 (CC BY-NC-SA 4.0); Aspirational Districts list from NITI Aayog as reproduced on Wikipedia (2018 list, 112 districts)"
+}

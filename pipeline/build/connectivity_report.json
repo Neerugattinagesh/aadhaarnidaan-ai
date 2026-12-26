@@ -1,0 +1,15 @@
+{
+ "census_districts": 640,
+ "dropped_rows": 9,
+ "name_match_overrides": 6,
+ "current_districts_with_values": 751,
+ "current_districts": 776,
+ "median_of_districts": {
+  "bank_share": 0.59,
+  "mobile_share": 0.5923,
+  "computer_share": 0.0662,
+  "internet_computer_share": 0.0112,
+  "no_assets_share": 0.1815
+ },
+ "source": "Census of India 2011, Houselisting HH-12 (official Excel, censusindia.gov.in catalog 9038-9073)"
+}

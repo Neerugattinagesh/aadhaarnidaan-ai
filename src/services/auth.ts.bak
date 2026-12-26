@@ -1,0 +1,58 @@
+import type { AuthUser } from '@/types';
+
+/**
+ * PROTOTYPE AUTHENTICATION
+ * Any official ID / email with a password of 8+ characters is accepted so the demo can be explored.
+ * Replace `authenticate` and `authenticateSSO` with calls to your real identity provider
+ * (for example your department's OAuth2 / SAML gateway) before any real deployment.
+ */
+// New key: sessions saved by earlier versions (which defaulted to "remember me" forever) are ignored, so the login page shows again.
+const STORAGE_KEY = 'nidaan.session.v2';
+const LEGACY_KEY = 'nidaan.user';
+const REMEMBER_HOURS = 12;
+
+const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+export async function authenticate(id: string, password: string): Promise<AuthUser> {
+  await delay(700);
+  if (password.length < 8) throw new Error('Password must be at least 8 characters.');
+  return { id, name: id.includes('@') ? id.split('@')[0] : id, role: 'Analyst', method: 'official' };
+}
+
+export async function authenticateSSO(): Promise<AuthUser> {
+  await delay(900);
+  return { id: 'sso.user', name: 'Government SSO User', role: 'Officer', method: 'sso' };
+}
+
+export function saveUser(user: AuthUser, remember: boolean) {
+  const store = remember ? localStorage : sessionStorage;
+  try {
+    store.setItem(STORAGE_KEY, JSON.stringify({ ...user, _exp: remember ? Date.now() + REMEMBER_HOURS * 3600_000 : null }));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+export function loadUser(): AuthUser | null {
+  try {
+    localStorage.removeItem(LEGACY_KEY); sessionStorage.removeItem(LEGACY_KEY);
+    const raw = sessionStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const { _exp, ...u } = JSON.parse(raw) as AuthUser & { _exp?: number | null };
+    if (_exp && Date.now() > _exp) { clearUser(); return null; }
+    return u as AuthUser;
+  } catch {
+    return null;
+  }
+}
+
+export function clearUser() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    sessionStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(LEGACY_KEY);
+    sessionStorage.removeItem(LEGACY_KEY);
+  } catch {
+    /* ignore */
+  }
+}

@@ -1,0 +1,219 @@
+{
+ "source": "2011-IndiaStateDistSbDistTwnWrd-0000.xlsx",
+ "censusYear": 2011,
+ "note": "Census 2011 is 15 years old; populations have grown, so use per-1,000 figures to compare states, not as current rates.",
+ "states": {
+  "AN": {
+   "population2011": 380581,
+   "population0to6_2011": 40878,
+   "basis": "state"
+  },
+  "AR": {
+   "population2011": 1383727,
+   "population0to6_2011": 212188,
+   "basis": "state"
+  },
+  "AS": {
+   "population2011": 31205576,
+   "population0to6_2011": 4638130,
+   "basis": "state"
+  },
+  "BR": {
+   "population2011": 104099452,
+   "population0to6_2011": 19133964,
+   "basis": "state"
+  },
+  "CH": {
+   "population2011": 1055450,
+   "population0to6_2011": 119434,
+   "basis": "state"
+  },
+  "CG": {
+   "population2011": 25545198,
+   "population0to6_2011": 3661689,
+   "basis": "state"
+  },
+  "DL": {
+   "population2011": 16787941,
+   "population0to6_2011": 2012454,
+   "basis": "state"
+  },
+  "GA": {
+   "population2011": 1458545,
+   "population0to6_2011": 144611,
+   "basis": "state"
+  },
+  "GJ": {
+   "population2011": 60439692,
+   "population0to6_2011": 7777262,
+   "basis": "state"
+  },
+  "HR": {
+   "population2011": 25351462,
+   "population0to6_2011": 3380721,
+   "basis": "state"
+  },
+  "HP": {
+   "population2011": 6864602,
+   "population0to6_2011": 777898,
+   "basis": "state"
+  },
+  "JH": {
+   "population2011": 32988134,
+   "population0to6_2011": 5389495,
+   "basis": "state"
+  },
+  "KA": {
+   "population2011": 61095297,
+   "population0to6_2011": 7161033,
+   "basis": "state"
+  },
+  "KL": {
+   "population2011": 33406061,
+   "population0to6_2011": 3472955,
+   "basis": "state"
+  },
+  "LD": {
+   "population2011": 64473,
+   "population0to6_2011": 7255,
+   "basis": "state"
+  },
+  "MP": {
+   "population2011": 72626809,
+   "population0to6_2011": 10809395,
+   "basis": "state"
+  },
+  "MH": {
+   "population2011": 112374333,
+   "population0to6_2011": 13326517,
+   "basis": "state"
+  },
+  "MN": {
+   "population2011": 2855794,
+   "population0to6_2011": 375357,
+   "basis": "state"
+  },
+  "ML": {
+   "population2011": 2966889,
+   "population0to6_2011": 568536,
+   "basis": "state"
+  },
+  "MZ": {
+   "population2011": 1097206,
+   "population0to6_2011": 168531,
+   "basis": "state"
+  },
+  "NL": {
+   "population2011": 1978502,
+   "population0to6_2011": 291071,
+   "basis": "state"
+  },
+  "OD": {
+   "population2011": 41974218,
+   "population0to6_2011": 5273194,
+   "basis": "state"
+  },
+  "PY": {
+   "population2011": 1247953,
+   "population0to6_2011": 132858,
+   "basis": "state"
+  },
+  "PB": {
+   "population2011": 27743338,
+   "population0to6_2011": 3076219,
+   "basis": "state"
+  },
+  "RJ": {
+   "population2011": 68548437,
+   "population0to6_2011": 10649504,
+   "basis": "state"
+  },
+  "SK": {
+   "population2011": 610577,
+   "population0to6_2011": 64111,
+   "basis": "state"
+  },
+  "TN": {
+   "population2011": 72147030,
+   "population0to6_2011": 7423832,
+   "basis": "state"
+  },
+  "TR": {
+   "population2011": 3673917,
+   "population0to6_2011": 458014,
+   "basis": "state"
+  },
+  "UP": {
+   "population2011": 199812341,
+   "population0to6_2011": 30791331,
+   "basis": "state"
+  },
+  "UK": {
+   "population2011": 10086292,
+   "population0to6_2011": 1355814,
+   "basis": "state"
+  },
+  "WB": {
+   "population2011": 91276115,
+   "population0to6_2011": 10581466,
+   "basis": "state"
+  },
+  "AP": {
+   "population2011": null,
+   "population0to6_2011": null,
+   "basis": "combined",
+   "group": "AP_TS"
+  },
+  "TS": {
+   "population2011": null,
+   "population0to6_2011": null,
+   "basis": "combined",
+   "group": "AP_TS"
+  },
+  "JK": {
+   "population2011": null,
+   "population0to6_2011": null,
+   "basis": "combined",
+   "group": "JK_LA"
+  },
+  "LA": {
+   "population2011": null,
+   "population0to6_2011": null,
+   "basis": "combined",
+   "group": "JK_LA"
+  },
+  "DD": {
+   "population2011": 586956,
+   "population0to6_2011": 77829,
+   "basis": "state"
+  }
+ },
+ "groups": {
+  "AP_TS": {
+   "label": "Andhra Pradesh + Telangana (2011: one state)",
+   "members": [
+    "AP",
+    "TS"
+   ],
+   "population2011": 84580777,
+   "population0to6_2011": 9142802
+  },
+  "JK_LA": {
+   "label": "Jammu & Kashmir + Ladakh (2011: one state)",
+   "members": [
+    "JK",
+    "LA"
+   ],
+   "population2011": 12541302,
+   "population0to6_2011": 2018905
+  },
+  "DD": {
+   "label": "Dadra & Nagar Haveli and Daman & Diu",
+   "members": [
+    "DD"
+   ],
+   "population2011": 586956,
+   "population0to6_2011": 77829
+  }
+ }
+}

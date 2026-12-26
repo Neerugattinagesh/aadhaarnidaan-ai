@@ -1,0 +1,59 @@
+# One command starts the whole backend:  docker compose up --build
+# Frontend (separately):  set VITE_API_URL=http://localhost:8000 in .env, then  npm run dev
+x-backend: &backend
+  build: { context: ., dockerfile: backend/Dockerfile }
+  env_file:
+    - path: .env
+      required: false
+  environment: &env
+    DATABASE_URL: postgresql+psycopg2://nidaan:nidaan@db:5432/nidaan
+    MONGO_URL: mongodb://mongo:27017
+    REDIS_URL: redis://redis:6379/0
+    DATA_DIR: /data/diagnosis
+    CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+  volumes:
+    - ./public/data/diagnosis:/data/diagnosis:ro
+  depends_on:
+    db: { condition: service_healthy }
+    mongo: { condition: service_started }
+    redis: { condition: service_healthy }
+
+services:
+  db:   # PostgreSQL 16 with the TimescaleDB extension (monthly updates are a hypertable)
+    image: timescale/timescaledb:latest-pg16
+    environment: { POSTGRES_USER: nidaan, POSTGRES_PASSWORD: nidaan, POSTGRES_DB: nidaan }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U nidaan"], interval: 5s, timeout: 3s, retries: 20 }
+    ports: ["5432:5432"]
+  mongo:  # full district dossiers, chat log, weather refreshes
+    image: mongo:7
+    volumes: [mongodata:/data/db]
+    ports: ["27017:27017"]
+  redis:  # cache, rate limit, Celery broker
+    image: redis:7
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 20 }
+    ports: ["6379:6379"]
+
+  seed:   # loads the pipeline output into the databases, then exits
+    <<: *backend
+    command: python -m app.seed
+    restart: "no"
+  api:
+    <<: *backend
+    ports: ["8000:8000"]
+    depends_on:
+      seed: { condition: service_completed_successfully }
+  worker:
+    <<: *backend
+    command: celery -A app.celery_app.celery worker --loglevel=info
+    depends_on:
+      seed: { condition: service_completed_successfully }
+  beat:
+    <<: *backend
+    command: celery -A app.celery_app.celery beat --loglevel=info
+    depends_on:
+      seed: { condition: service_completed_successfully }
+
+volumes:
+  pgdata:
+  mongodata:

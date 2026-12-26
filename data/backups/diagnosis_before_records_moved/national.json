@@ -1,0 +1,1133 @@
+{
+ "version": "9.0.0",
+ "built_utc": "2026-11-20T18:20:44Z",
+ "districts": 781,
+ "ranked": 772,
+ "tiers": {
+  "MODERATE": 377,
+  "LOW": 297,
+  "HIGH": 87,
+  "CRITICAL": 11
+ },
+ "weights": {
+  "access": 0.2,
+  "structural_activity": 0.2,
+  "instability": 0.15,
+  "forecast": 0.15,
+  "network": 0.15,
+  "child_mbu": 0.15
+ },
+ "thresholds": {
+  "anomaly_drop_pct": 25,
+  "anomaly_robust_z": -2.5,
+  "trailing_months": 3,
+  "common_mode_pp": 10,
+  "min_history_months": 3,
+  "hypothesis_supported": 0.6,
+  "hypothesis_plausible": 0.35,
+  "min_evidence_completeness": 0.5,
+  "network_min_tests": 200,
+  "network_low_percentile": 10,
+  "centre_low_percentile": 25,
+  "school_camp_min_students": 150,
+  "school_far_from_centre_km": 5,
+  "urban_dominated_share": 0.6,
+  "forecast_decline_pct": 15,
+  "pin_drop_high_pct": 25,
+  "pin_drop_review_pct": 10,
+  "pin_surge_pct": 50,
+  "pin_min_volume": 30,
+  "pin_vs_national_pp": 10
+ },
+ "ingestion": {
+  "sources": [
+   {
+    "id": "update_biometric",
+    "name": "UIDAI biometric update records (workbook)",
+    "status": "IN_USE",
+    "rows_in": 11595222,
+    "rows_used": 11595217,
+    "exact_duplicates": 1421770,
+    "note": "daily records by PIN; district as recorded by UIDAI"
+   },
+   {
+    "id": "update_demographic",
+    "name": "UIDAI demographic update records (workbook)",
+    "status": "IN_USE",
+    "rows_in": 11864407,
+    "rows_used": 11864374,
+    "exact_duplicates": 1130323,
+    "note": "daily records by PIN"
+   },
+   {
+    "id": "enrolment",
+    "name": "UIDAI new enrolment master (national)",
+    "status": "IN_USE",
+    "rows_in": 8271127,
+    "exact_duplicates": 394952,
+    "note": "781 districts, 2025-01 to 2026-10; exact duplicate rows removed; age bands 0-5, 5-17, 18+; the typo state label 'Andra' was read as Andhra Pradesh"
+   },
+   {
+    "id": "secc",
+    "name": "SECC 2011-12 socio-economic context (SHRUG v2.2, rural + urban)",
+    "status": "IN_USE",
+    "note": "context only, not in the priority score; 2011 district codes; {'DIRECT': 525, 'PARENT_AREA': 221, 'MIXED_NOT_USED': 25}; licence CC BY-NC-SA 4.0 (non-commercial)"
+   },
+   {
+    "id": "census_2011",
+    "name": "Census 2011 population and age 0-6 (village level) + 2025 estimates",
+    "status": "IN_USE",
+    "note": "2025 values are estimates; rural villages and 3,093 census towns only"
+   },
+   {
+    "id": "pincode_directory",
+    "name": "PIN -> district mapping",
+    "status": "IN_USE",
+    "note": "derived from UIDAI records: 20,017 PINs, 5,542 span more than one district; no official India Post / LGD directory supplied"
+   },
+   {
+    "id": "migration_d13",
+    "name": "Census 2011 D-13 migration",
+    "status": "PARTIAL",
+    "note": "state level only"
+   },
+   {
+    "id": "telecom",
+    "name": "Network quality (Ookla Open Data Q4 2024)",
+    "status": "PARTIAL",
+    "note": "crowd-sourced speed tests placed in districts; TRAI/DoT coverage data not supplied; fixed vs mobile not stated"
+   },
+   {
+    "id": "udise",
+    "name": "School records (UDISE-style file)",
+    "status": "IN_USE",
+    "note": "provenance undocumented; used for MBU camp candidates"
+   },
+   {
+    "id": "centres",
+    "name": "Aadhaar centre list (cleaned in v8)",
+    "status": "IN_USE",
+    "note": "operating status, hours and transaction logs not in the file"
+   },
+   {
+    "id": "weather",
+    "name": "Open-Meteo weather",
+    "status": "READY",
+    "note": "connector scripts/fetch-weather.py provided; no weather values were available in this build"
+   },
+   {
+    "id": "sdg",
+    "name": "NITI Aayog SDG India Index",
+    "status": "PENDING",
+    "note": "not supplied"
+   },
+   {
+    "id": "rbi_pmjdy",
+    "name": "RBI statistics / PMJDY",
+    "status": "PENDING",
+    "note": "not supplied"
+   },
+   {
+    "id": "scheme_rollout",
+    "name": "PDS / DBT scheme rollout calendar",
+    "status": "PENDING",
+    "note": "not supplied"
+   },
+   {
+    "id": "authentication",
+    "name": "UIDAI authentication data",
+    "status": "PENDING",
+    "note": "not supplied"
+   },
+   {
+    "id": "ekyc",
+    "name": "UIDAI e-KYC data",
+    "status": "PENDING",
+    "note": "not supplied"
+   },
+   {
+    "id": "mbu",
+    "name": "Child / Mandatory Biometric Update counts",
+    "status": "PENDING",
+    "note": "update files have bands 5-17 and 17+ only; MBU-specific counts and single-year ages not supplied"
+   }
+  ],
+  "districts": 781,
+  "months": [
+   "2025-01",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10"
+  ],
+  "complete_months": [
+   "2025-01",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09"
+  ],
+  "partial_months": [
+   "2026-10"
+  ],
+  "link_methods": {
+   "village_by_name": 574163,
+   "village_by_mandal_mode": 67399,
+   "village_by_pin": 1791,
+   "villages_unmapped": 689,
+   "centres_linked_by_pin": 40312,
+   "centres_linked_by_names": 6,
+   "school_district_methods": {
+    "NAMES": 1204543,
+    "MANDAL": 143785,
+    "PIN": 21456,
+    "NONE": 2411
+   },
+   "ookla_tiles_in_districts": 390060,
+   "ookla_tiles_unlinked_to_district": 15899
+  }
+ },
+ "quality": {
+  "provenance_2026": null,
+  "national": {
+   "duplicate_rows_removed": {
+    "biometric": 1421770,
+    "demographic": 1130323
+   },
+   "missing_calendar_days": [
+    "2025-09-21",
+    "2025-12-21",
+    "2026-06-27"
+   ],
+   "partial_months": [
+    "2026-10"
+   ]
+  }
+ },
+ "trend": {
+  "series": [
+   {
+    "month": "2025-01",
+    "total_updates": 22184949,
+    "vs_previous_month_pct": null,
+    "seasonal_index_vs_2025_mean": 1.2297
+   },
+   {
+    "month": "2025-02",
+    "total_updates": 19733584,
+    "vs_previous_month_pct": -11.0497,
+    "seasonal_index_vs_2025_mean": 1.0938
+   },
+   {
+    "month": "2025-03",
+    "total_updates": 17535698,
+    "vs_previous_month_pct": -11.1378,
+    "seasonal_index_vs_2025_mean": 0.972
+   },
+   {
+    "month": "2025-04",
+    "total_updates": 16053482,
+    "vs_previous_month_pct": -8.4526,
+    "seasonal_index_vs_2025_mean": 0.8899
+   },
+   {
+    "month": "2025-05",
+    "total_updates": 15461651,
+    "vs_previous_month_pct": -3.6866,
+    "seasonal_index_vs_2025_mean": 0.8571
+   },
+   {
+    "month": "2025-06",
+    "total_updates": 16775467,
+    "vs_previous_month_pct": 8.4973,
+    "seasonal_index_vs_2025_mean": 0.9299
+   },
+   {
+    "month": "2025-07",
+    "total_updates": 19550904,
+    "vs_previous_month_pct": 16.5446,
+    "seasonal_index_vs_2025_mean": 1.0837
+   },
+   {
+    "month": "2025-08",
+    "total_updates": 15371235,
+    "vs_previous_month_pct": -21.3784,
+    "seasonal_index_vs_2025_mean": 0.852
+   },
+   {
+    "month": "2025-09",
+    "total_updates": 17530981,
+    "vs_previous_month_pct": 14.0506,
+    "seasonal_index_vs_2025_mean": 0.9718
+   },
+   {
+    "month": "2025-10",
+    "total_updates": 16843992,
+    "vs_previous_month_pct": -3.9187,
+    "seasonal_index_vs_2025_mean": 0.9337
+   },
+   {
+    "month": "2025-11",
+    "total_updates": 19325248,
+    "vs_previous_month_pct": 14.7308,
+    "seasonal_index_vs_2025_mean": 1.0712
+   },
+   {
+    "month": "2025-12",
+    "total_updates": 20119058,
+    "vs_previous_month_pct": 4.1076,
+    "seasonal_index_vs_2025_mean": 1.1152
+   },
+   {
+    "month": "2026-01",
+    "total_updates": 19492571,
+    "vs_previous_month_pct": -3.1139,
+    "seasonal_index_vs_2025_mean": 1.0805
+   },
+   {
+    "month": "2026-02",
+    "total_updates": 16847925,
+    "vs_previous_month_pct": -13.5675,
+    "seasonal_index_vs_2025_mean": 0.9339
+   },
+   {
+    "month": "2026-03",
+    "total_updates": 14285414,
+    "vs_previous_month_pct": -15.2097,
+    "seasonal_index_vs_2025_mean": 0.7919
+   },
+   {
+    "month": "2026-04",
+    "total_updates": 14274506,
+    "vs_previous_month_pct": -0.0764,
+    "seasonal_index_vs_2025_mean": 0.7912
+   },
+   {
+    "month": "2026-05",
+    "total_updates": 16656186,
+    "vs_previous_month_pct": 16.6849,
+    "seasonal_index_vs_2025_mean": 0.9233
+   },
+   {
+    "month": "2026-06",
+    "total_updates": 19310924,
+    "vs_previous_month_pct": 15.9385,
+    "seasonal_index_vs_2025_mean": 1.0704
+   },
+   {
+    "month": "2026-07",
+    "total_updates": 20428099,
+    "vs_previous_month_pct": 5.7852,
+    "seasonal_index_vs_2025_mean": 1.1323
+   },
+   {
+    "month": "2026-08",
+    "total_updates": 13848524,
+    "vs_previous_month_pct": -32.2085,
+    "seasonal_index_vs_2025_mean": 0.7676
+   },
+   {
+    "month": "2026-09",
+    "total_updates": 16352644,
+    "vs_previous_month_pct": 18.0822,
+    "seasonal_index_vs_2025_mean": 0.9064
+   }
+  ],
+  "yoy_change_same_months": -0.0543,
+  "yoy_months": [
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09"
+  ]
+ },
+ "anomaly_rule": {
+  "series": [
+   {
+    "month": "2025-04",
+    "change_pct_vs_trailing": -18.9958
+   },
+   {
+    "month": "2025-05",
+    "change_pct_vs_trailing": -13.011
+   },
+   {
+    "month": "2025-06",
+    "change_pct_vs_trailing": 2.6005
+   },
+   {
+    "month": "2025-07",
+    "change_pct_vs_trailing": 21.4578
+   },
+   {
+    "month": "2025-08",
+    "change_pct_vs_trailing": -10.9568
+   },
+   {
+    "month": "2025-09",
+    "change_pct_vs_trailing": 1.7319
+   },
+   {
+    "month": "2025-10",
+    "change_pct_vs_trailing": -3.6626
+   },
+   {
+    "month": "2025-11",
+    "change_pct_vs_trailing": 16.543
+   },
+   {
+    "month": "2025-12",
+    "change_pct_vs_trailing": 12.3965
+   },
+   {
+    "month": "2026-01",
+    "change_pct_vs_trailing": 3.8896
+   },
+   {
+    "month": "2026-02",
+    "change_pct_vs_trailing": -14.2408
+   },
+   {
+    "month": "2026-03",
+    "change_pct_vs_trailing": -24.0939
+   },
+   {
+    "month": "2026-04",
+    "change_pct_vs_trailing": -15.4119
+   },
+   {
+    "month": "2026-05",
+    "change_pct_vs_trailing": 10.0439
+   },
+   {
+    "month": "2026-06",
+    "change_pct_vs_trailing": 28.1242
+   },
+   {
+    "month": "2026-07",
+    "change_pct_vs_trailing": 21.9792
+   },
+   {
+    "month": "2026-08",
+    "change_pct_vs_trailing": -26.3314
+   },
+   {
+    "month": "2026-09",
+    "change_pct_vs_trailing": -8.4527
+   }
+  ],
+  "rule": "drop >= 25.0% vs trailing 3-month mean; robust z <= -2.5 after removing the national movement"
+ },
+ "pattern": {
+  "kruskal_wallis_states": {
+   "statistic": 355.6,
+   "p_value": 0.0,
+   "states_tested": 28,
+   "districts": 694,
+   "reading": "Update intensity per 1,000 mapped population differs significantly between states"
+  },
+  "peer_groups": {
+   "0": {
+    "label": "lower activity / better centre coverage / weaker network",
+    "districts": 38,
+    "median_activity_per_1000": 195,
+    "median_pins_with_centre_share": 0.667
+   },
+   "1": {
+    "label": "higher activity / better centre coverage / stronger network",
+    "districts": 92,
+    "median_activity_per_1000": 401,
+    "median_pins_with_centre_share": 0.75
+   },
+   "2": {
+    "label": "higher activity / better centre coverage / weaker network",
+    "districts": 334,
+    "median_activity_per_1000": 200.5,
+    "median_pins_with_centre_share": 0.818
+   },
+   "3": {
+    "label": "lower activity / thinner centre coverage / weaker network",
+    "districts": 213,
+    "median_activity_per_1000": 178.3,
+    "median_pins_with_centre_share": 0.516
+   },
+   "4": {
+    "label": "higher activity / thinner centre coverage / stronger network",
+    "districts": 78,
+    "median_activity_per_1000": 206.2,
+    "median_pins_with_centre_share": 0.655
+   }
+  }
+ },
+ "prediction": {
+  "method": "ENSEMBLE(ridge+lightgbm)",
+  "horizon_months": 3,
+  "backtest_folds": [
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09"
+  ],
+  "mae_log_by_model": {
+   "ridge": 0.2522,
+   "random_forest": 0.2786,
+   "lightgbm": 0.2652,
+   "xgboost": 0.2731
+  },
+  "naive_mae_log": 0.2887,
+  "skill_vs_naive": {
+   "ridge": 0.1266,
+   "random_forest": 0.0351,
+   "lightgbm": 0.0815,
+   "xgboost": 0.0542
+  },
+  "selected_models": [
+   "ridge",
+   "lightgbm"
+  ],
+  "ensemble_mae_log": 0.2534,
+  "ensemble_median_abs_pct_error": 0.1801,
+  "interval_80pct_residual_quantiles": [
+   -0.3575,
+   0.3621
+  ],
+  "interval_empirical_coverage_in_backtest": 0.8,
+  "training_rows": 11606,
+  "districts_modelled": 775,
+  "fold_detail": [
+   {
+    "target_month": "2026-04",
+    "train_rows": 6966,
+    "test_rows": 774,
+    "naive_mae": 0.2354,
+    "ridge_mae": 0.1737,
+    "random_forest_mae": 0.2083,
+    "lightgbm_mae": 0.1979,
+    "xgboost_mae": 0.1974
+   },
+   {
+    "target_month": "2026-05",
+    "train_rows": 7740,
+    "test_rows": 775,
+    "naive_mae": 0.2149,
+    "ridge_mae": 0.2096,
+    "random_forest_mae": 0.2186,
+    "lightgbm_mae": 0.2132,
+    "xgboost_mae": 0.2077
+   },
+   {
+    "target_month": "2026-06",
+    "train_rows": 8515,
+    "test_rows": 775,
+    "naive_mae": 0.2322,
+    "ridge_mae": 0.1951,
+    "random_forest_mae": 0.1992,
+    "lightgbm_mae": 0.2017,
+    "xgboost_mae": 0.2002
+   },
+   {
+    "target_month": "2026-07",
+    "train_rows": 9290,
+    "test_rows": 772,
+    "naive_mae": 0.3877,
+    "ridge_mae": 0.3489,
+    "random_forest_mae": 0.4465,
+    "lightgbm_mae": 0.4187,
+    "xgboost_mae": 0.4231
+   },
+   {
+    "target_month": "2026-08",
+    "train_rows": 10062,
+    "test_rows": 772,
+    "naive_mae": 0.3587,
+    "ridge_mae": 0.3431,
+    "random_forest_mae": 0.3632,
+    "lightgbm_mae": 0.3425,
+    "xgboost_mae": 0.3874
+   },
+   {
+    "target_month": "2026-09",
+    "train_rows": 10834,
+    "test_rows": 772,
+    "naive_mae": 0.3034,
+    "ridge_mae": 0.2426,
+    "random_forest_mae": 0.2357,
+    "lightgbm_mae": 0.2171,
+    "xgboost_mae": 0.2226
+   }
+  ],
+  "reading": "Skill is measured on months the model never saw (April-September 2026). A model is used only if it beats the flat-baseline forecast by more than 3%; otherwise the forecast is the flat baseline with empirical intervals."
+ },
+ "future_months": [
+  "2026-10",
+  "2026-11",
+  "2026-12"
+ ],
+ "months": [
+  "2025-01",
+  "2025-02",
+  "2025-03",
+  "2025-04",
+  "2025-05",
+  "2025-06",
+  "2025-07",
+  "2025-08",
+  "2025-09",
+  "2025-10",
+  "2025-11",
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10"
+ ],
+ "partial_months": [
+  "2026-10"
+ ],
+ "truncated_states": [],
+ "anomaly_counts": {
+  "candidates": 2990,
+  "investigated": 228,
+  "explained": 156,
+  "unexplained": 72
+ },
+ "weather_loaded": true,
+ "biometric_national": [
+  {
+   "month": "2025-01",
+   "bio_5_17": 4073374,
+   "bio_17p": 4921961,
+   "partial": false
+  },
+  {
+   "month": "2025-02",
+   "bio_5_17": 3746997,
+   "bio_17p": 5164122,
+   "partial": false
+  },
+  {
+   "month": "2025-03",
+   "bio_5_17": 3222377,
+   "bio_17p": 4621403,
+   "partial": false
+  },
+  {
+   "month": "2025-04",
+   "bio_5_17": 3704699,
+   "bio_17p": 4325158,
+   "partial": false
+  },
+  {
+   "month": "2025-05",
+   "bio_5_17": 3295944,
+   "bio_17p": 4071052,
+   "partial": false
+  },
+  {
+   "month": "2025-06",
+   "bio_5_17": 3163544,
+   "bio_17p": 4272747,
+   "partial": false
+  },
+  {
+   "month": "2025-07",
+   "bio_5_17": 3812720,
+   "bio_17p": 5346454,
+   "partial": false
+  },
+  {
+   "month": "2025-08",
+   "bio_5_17": 2888059,
+   "bio_17p": 4153286,
+   "partial": false
+  },
+  {
+   "month": "2025-09",
+   "bio_5_17": 4248569,
+   "bio_17p": 4108002,
+   "partial": false
+  },
+  {
+   "month": "2025-10",
+   "bio_5_17": 3849060,
+   "bio_17p": 4623803,
+   "partial": false
+  },
+  {
+   "month": "2025-11",
+   "bio_5_17": 4469306,
+   "bio_17p": 5368675,
+   "partial": false
+  },
+  {
+   "month": "2025-12",
+   "bio_5_17": 5019753,
+   "bio_17p": 5031055,
+   "partial": false
+  },
+  {
+   "month": "2026-01",
+   "bio_5_17": 4315831,
+   "bio_17p": 4952003,
+   "partial": false
+  },
+  {
+   "month": "2026-02",
+   "bio_5_17": 3178509,
+   "bio_17p": 4350984,
+   "partial": false
+  },
+  {
+   "month": "2026-03",
+   "bio_5_17": 2277451,
+   "bio_17p": 3805833,
+   "partial": false
+  },
+  {
+   "month": "2026-04",
+   "bio_5_17": 2439765,
+   "bio_17p": 3787103,
+   "partial": false
+  },
+  {
+   "month": "2026-05",
+   "bio_5_17": 2336106,
+   "bio_17p": 3832023,
+   "partial": false
+  },
+  {
+   "month": "2026-06",
+   "bio_5_17": 2841059,
+   "bio_17p": 4222330,
+   "partial": false
+  },
+  {
+   "month": "2026-07",
+   "bio_5_17": 3601168,
+   "bio_17p": 4432667,
+   "partial": false
+  },
+  {
+   "month": "2026-08",
+   "bio_5_17": 2794117,
+   "bio_17p": 2919694,
+   "partial": false
+  },
+  {
+   "month": "2026-09",
+   "bio_5_17": 3217166,
+   "bio_17p": 3035033,
+   "partial": false
+  },
+  {
+   "month": "2026-10",
+   "bio_5_17": 1549148,
+   "bio_17p": 1383783,
+   "partial": true
+  }
+ ],
+ "demographic_national": [
+  {
+   "month": "2025-01",
+   "demo_5_17": 853942,
+   "demo_17p": 12335672,
+   "partial": false
+  },
+  {
+   "month": "2025-02",
+   "demo_5_17": 868247,
+   "demo_17p": 9954218,
+   "partial": false
+  },
+  {
+   "month": "2025-03",
+   "demo_5_17": 695965,
+   "demo_17p": 8995953,
+   "partial": false
+  },
+  {
+   "month": "2025-04",
+   "demo_5_17": 748165,
+   "demo_17p": 7275460,
+   "partial": false
+  },
+  {
+   "month": "2025-05",
+   "demo_5_17": 795319,
+   "demo_17p": 7299336,
+   "partial": false
+  },
+  {
+   "month": "2025-06",
+   "demo_5_17": 805497,
+   "demo_17p": 8533679,
+   "partial": false
+  },
+  {
+   "month": "2025-07",
+   "demo_5_17": 1000925,
+   "demo_17p": 9390805,
+   "partial": false
+  },
+  {
+   "month": "2025-08",
+   "demo_5_17": 776662,
+   "demo_17p": 7553228,
+   "partial": false
+  },
+  {
+   "month": "2025-09",
+   "demo_5_17": 708567,
+   "demo_17p": 8465843,
+   "partial": false
+  },
+  {
+   "month": "2025-10",
+   "demo_5_17": 705697,
+   "demo_17p": 7665432,
+   "partial": false
+  },
+  {
+   "month": "2025-11",
+   "demo_5_17": 689498,
+   "demo_17p": 8797769,
+   "partial": false
+  },
+  {
+   "month": "2025-12",
+   "demo_5_17": 795431,
+   "demo_17p": 9272819,
+   "partial": false
+  },
+  {
+   "month": "2026-01",
+   "demo_5_17": 908003,
+   "demo_17p": 9316734,
+   "partial": false
+  },
+  {
+   "month": "2026-02",
+   "demo_5_17": 853477,
+   "demo_17p": 8464955,
+   "partial": false
+  },
+  {
+   "month": "2026-03",
+   "demo_5_17": 820362,
+   "demo_17p": 7381768,
+   "partial": false
+  },
+  {
+   "month": "2026-04",
+   "demo_5_17": 986018,
+   "demo_17p": 7061620,
+   "partial": false
+  },
+  {
+   "month": "2026-05",
+   "demo_5_17": 948531,
+   "demo_17p": 9539526,
+   "partial": false
+  },
+  {
+   "month": "2026-06",
+   "demo_5_17": 1034198,
+   "demo_17p": 11213337,
+   "partial": false
+  },
+  {
+   "month": "2026-07",
+   "demo_5_17": 1389217,
+   "demo_17p": 11005047,
+   "partial": false
+  },
+  {
+   "month": "2026-08",
+   "demo_5_17": 1082658,
+   "demo_17p": 7052055,
+   "partial": false
+  },
+  {
+   "month": "2026-09",
+   "demo_5_17": 1506817,
+   "demo_17p": 8593628,
+   "partial": false
+  },
+  {
+   "month": "2026-10",
+   "demo_5_17": 648162,
+   "demo_17p": 3995630,
+   "partial": true
+  }
+ ],
+ "extras": {
+  "enrolment": {
+   "rows_in": 8271127,
+   "exact_duplicate_rows_removed": 394952,
+   "linked_by_names": 8271127,
+   "linked_by_pin_fallback": 0,
+   "unlinked": 0,
+   "districts_with_enrolment": 781,
+   "months": [
+    "2025-01",
+    "2026-10"
+   ],
+   "state_labels": 37,
+   "typo_state_labels_fixed": [
+    "Andra -> Andhra Pradesh"
+   ]
+  },
+  "pin_monthly_rows": 476592,
+  "pins_with_coordinates": 26380,
+  "centres_linked": 40318,
+  "centres_total": 40318,
+  "secc": {
+   "districts": 771,
+   "by_reliability": {
+    "DIRECT": 525,
+    "PARENT_AREA": 221,
+    "MIXED_NOT_USED": 25
+   },
+   "rural_districts_in_file": 615,
+   "urban_districts_in_file": 601,
+   "reference_period": "SECC 2011-12, mapped by 2011 census district codes",
+   "licence": "CC BY-NC-SA 4.0 (Development Data Lab SHRUG v2.2)"
+  },
+  "built_utc": "2026-11-04T10:44:36Z"
+ },
+ "enrolment_review_report": {
+  "window_months": [
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09"
+  ],
+  "thresholds": {
+   "z_flag": 3,
+   "min_window_enrolments": 500,
+   "min_rate_vs_median": 2,
+   "pin_top3_share": 0.4,
+   "pin_min_active": 15,
+   "spike_ratio": 3,
+   "spike_min_month": 1000,
+   "dup_share_floor": 0.1,
+   "min_population_coverage": 0.7,
+   "max_parent_urban_share": 0.35
+  },
+  "levels": {
+   "NO_SIGNAL": 364,
+   "NOT_ASSESSED_NO_POPULATION_DENOMINATOR": 194,
+   "WATCH": 164,
+   "REVIEW": 59
+  },
+  "flag_counts": {
+   "ENROLMENT_CONCENTRATED_IN_FEW_PINS": 145,
+   "ONE_MONTH_SPIKE": 90,
+   "ADULT_ENROLMENT_HIGH": 58,
+   "HIGH_EXACT_DUPLICATE_SHARE": 23,
+   "TOTAL_ENROLMENT_HIGH": 2,
+   "CHILD_0_5_ENROLMENT_HIGH": 1
+  },
+  "states_without_holders_row": [],
+  "districts_assessed": 587,
+  "state_context_source": "UIDAI State/UT-wise Aadhaar saturation report, 28-Feb-2026 (published estimate, state level only)",
+  "built": "2026-11-04T10:45:16+00:00"
+ },
+ "pin_status_reference": {
+  "month": "2026-09",
+  "baseline_months": [
+   "2026-06",
+   "2026-07",
+   "2026-08"
+  ],
+  "national_change_pct": -8.5
+ },
+ "enrolment_national": [
+  {
+   "month": "2025-01",
+   "enrol_0_5": 906137,
+   "enrol_5_17": 668650,
+   "enrol_18p": 43325
+  },
+  {
+   "month": "2025-02",
+   "enrol_0_5": 1631392,
+   "enrol_5_17": 1462169,
+   "enrol_18p": 66872
+  },
+  {
+   "month": "2025-03",
+   "enrol_0_5": 1096561,
+   "enrol_5_17": 867721,
+   "enrol_18p": 75877
+  },
+  {
+   "month": "2025-04",
+   "enrol_0_5": 1065885,
+   "enrol_5_17": 680979,
+   "enrol_18p": 55705
+  },
+  {
+   "month": "2025-05",
+   "enrol_0_5": 1034820,
+   "enrol_5_17": 770796,
+   "enrol_18p": 41565
+  },
+  {
+   "month": "2025-06",
+   "enrol_0_5": 928628,
+   "enrol_5_17": 883893,
+   "enrol_18p": 44697
+  },
+  {
+   "month": "2025-07",
+   "enrol_0_5": 1544210,
+   "enrol_5_17": 1423400,
+   "enrol_18p": 72229
+  },
+  {
+   "month": "2025-08",
+   "enrol_0_5": 860683,
+   "enrol_5_17": 754625,
+   "enrol_18p": 55666
+  },
+  {
+   "month": "2025-09",
+   "enrol_0_5": 997089,
+   "enrol_5_17": 741238,
+   "enrol_18p": 42676
+  },
+  {
+   "month": "2025-10",
+   "enrol_0_5": 953222,
+   "enrol_5_17": 608154,
+   "enrol_18p": 38512
+  },
+  {
+   "month": "2025-11",
+   "enrol_0_5": 1170208,
+   "enrol_5_17": 608506,
+   "enrol_18p": 44016
+  },
+  {
+   "month": "2025-12",
+   "enrol_0_5": 1251162,
+   "enrol_5_17": 761669,
+   "enrol_18p": 51852
+  },
+  {
+   "month": "2026-01",
+   "enrol_0_5": 1218062,
+   "enrol_5_17": 687428,
+   "enrol_18p": 54380
+  },
+  {
+   "month": "2026-02",
+   "enrol_0_5": 1360592,
+   "enrol_5_17": 706967,
+   "enrol_18p": 51953
+  },
+  {
+   "month": "2026-03",
+   "enrol_0_5": 1363138,
+   "enrol_5_17": 739464,
+   "enrol_18p": 48414
+  },
+  {
+   "month": "2026-04",
+   "enrol_0_5": 1246077,
+   "enrol_5_17": 713195,
+   "enrol_18p": 49779
+  },
+  {
+   "month": "2026-05",
+   "enrol_0_5": 1153031,
+   "enrol_5_17": 607474,
+   "enrol_18p": 44225
+  },
+  {
+   "month": "2026-06",
+   "enrol_0_5": 1088163,
+   "enrol_5_17": 500028,
+   "enrol_18p": 42658
+  },
+  {
+   "month": "2026-07",
+   "enrol_0_5": 1231793,
+   "enrol_5_17": 704549,
+   "enrol_18p": 40974
+  },
+  {
+   "month": "2026-08",
+   "enrol_0_5": 944770,
+   "enrol_5_17": 412673,
+   "enrol_18p": 28202
+  },
+  {
+   "month": "2026-09",
+   "enrol_0_5": 1396799,
+   "enrol_5_17": 515172,
+   "enrol_18p": 44137
+  },
+  {
+   "month": "2026-10",
+   "enrol_0_5": 803178,
+   "enrol_5_17": 335025,
+   "enrol_18p": 25787
+  }
+ ]
+}

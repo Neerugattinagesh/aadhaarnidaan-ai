@@ -1,0 +1,46 @@
+{
+ "window_months": [
+  "2025-10",
+  "2025-11",
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09"
+ ],
+ "thresholds": {
+  "z_flag": 3.0,
+  "min_window_enrolments": 500,
+  "min_rate_vs_median": 2.0,
+  "pin_top3_share": 0.4,
+  "pin_min_active": 15,
+  "spike_ratio": 3.0,
+  "spike_min_month": 1000,
+  "dup_share_floor": 0.1,
+  "min_population_coverage": 0.7,
+  "max_parent_urban_share": 0.35
+ },
+ "levels": {
+  "NO_SIGNAL": 364,
+  "NOT_ASSESSED_NO_POPULATION_DENOMINATOR": 194,
+  "WATCH": 164,
+  "REVIEW": 59
+ },
+ "flag_counts": {
+  "ENROLMENT_CONCENTRATED_IN_FEW_PINS": 145,
+  "ONE_MONTH_SPIKE": 90,
+  "ADULT_ENROLMENT_HIGH": 58,
+  "HIGH_EXACT_DUPLICATE_SHARE": 23,
+  "TOTAL_ENROLMENT_HIGH": 2,
+  "CHILD_0_5_ENROLMENT_HIGH": 1
+ },
+ "states_without_holders_row": [],
+ "districts_assessed": 587,
+ "state_context_source": "UIDAI State/UT-wise Aadhaar saturation report, 28-Feb-2026 (published estimate, state level only)",
+ "built": "2026-11-04T10:45:16+00:00"
+}

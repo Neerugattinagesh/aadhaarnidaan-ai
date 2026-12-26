@@ -1,0 +1,9 @@
+# A version of qwen2.5:7b tuned for the Nidaan assistant.
+#   - num_ctx 8192: Ollama's default memory window can be as small as 2048 tokens, which silently cuts off
+#     the assistant's instructions and breaks tool use. 8192 fits them comfortably.
+#   - temperature 0.1: keeps tool choices and numbers steady instead of creative.
+# Create it once with:   ollama create nidaan-qwen -f ollama/Modelfile
+# Then set in .env:      LLM_PROVIDER=ollama   and   LLM_MODEL=nidaan-qwen
+FROM qwen2.5:7b
+PARAMETER num_ctx 8192
+PARAMETER temperature 0.1
